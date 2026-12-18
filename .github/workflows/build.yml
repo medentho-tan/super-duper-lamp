@@ -13,6 +13,12 @@ jobs:
       - name: Giai nen du an
         run: unzip -q AIAutoClick.zip
 
+      - name: Cap nhat model Gemini
+        run: |
+          F=AIAutoClick/app/src/main/java/com/aiautoclick/GeminiClient.kt
+          sed -i 's/gemini-2.5-flash/gemini-3.5-flash-lite/' "$F"
+          sed -i '/thinkingConfig/d' "$F"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
